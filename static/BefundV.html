@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RadIMO — Befundvorlagen</title>
+<style>
+:root{
+  --primary:#0056b3;
+  --secondary:#17a2b8;
+  --background:#eef3f8;
+  --surface:#ffffff;
+  --surface-alt:#f7f9fc;
+  --border:#d4deeb;
+  --border-strong:#c1ccdd;
+  --text-primary:#1e2a3b;
+  --text-secondary:#4a5668;
+  --success:#1d9d65;
+  --danger:#d64545;
+  --highlight:#fff4c4;
+  --highlight-muted:rgba(0,86,179,0.12);
+  --notification-text:#ffffff;
+  --card-shadow:0 6px 18px rgba(0,0,0,0.08);
+  --preview-shadow:0 10px 30px rgba(0,0,0,0.08);
+  --header-shadow:0 6px 12px rgba(0,0,0,0.05);
+  --container-shadow:0 12px 28px rgba(0,0,0,0.08);
+  --box-hover-shadow:0 10px 20px rgba(0,0,0,0.08);
+  --box-selected-shadow:0 12px 26px rgba(0,86,179,0.18);
+  --card-hover-shadow:0 12px 26px rgba(0,0,0,0.12);
+  --notification-shadow:0 18px 36px rgba(0,0,0,0.18);
+  --tab-active-bg:#ffffff;
+  --tab-active-shadow:0 6px 18px rgba(0,0,0,0.08);
+  --region-hover-bg:rgba(0,86,179,0.06);
+  --region-selected-bg:#fff4c4;
+  --btn-hover-bg:rgba(0,86,179,0.08);
+  --copy-ring:rgba(0,86,179,0.25);
+  --scroll-track:rgba(223,229,238,0.7);
+  --scroll-thumb:rgba(0,86,179,0.65);
+  --toggle-icon:#1e2a3b;
+}
+[data-theme="dark"]{
+  --primary:#77aaff;
+  --secondary:#3bcfce;
+  --background:#0e141f;
+  --surface:#162130;
+  --surface-alt:#1f2c3d;
+  --border:#2d3b51;
+  --border-strong:#3a4c69;
+  --text-primary:#e0e8f5;
+  --text-secondary:#a6b5cc;
+  --success:#2f9f7a;
+  --danger:#d96a6a;
+  --highlight:#273a56;
+  --highlight-muted:rgba(119,170,255,0.32);
+  --notification-text:#0b141f;
+  --card-shadow:0 12px 28px rgba(5,11,20,0.45);
+  --preview-shadow:0 14px 32px rgba(6,12,22,0.45);
+  --header-shadow:0 10px 20px rgba(9,14,23,0.35);
+  --container-shadow:0 14px 34px rgba(8,14,24,0.5);
+  --box-hover-shadow:0 12px 24px rgba(8,15,26,0.45);
+  --box-selected-shadow:0 14px 32px rgba(12,21,36,0.55);
+  --card-hover-shadow:0 12px 28px rgba(8,14,24,0.45);
+  --notification-shadow:0 20px 36px rgba(5,9,15,0.45);
+  --tab-active-bg:rgba(119,170,255,0.12);
+  --tab-active-shadow:0 10px 24px rgba(8,14,26,0.4);
+  --region-hover-bg:rgba(119,170,255,0.1);
+  --region-selected-bg:#273a56;
+  --btn-hover-bg:rgba(119,170,255,0.15);
+  --copy-ring:rgba(119,170,255,0.28);
+  --scroll-track:rgba(12,17,26,0.35);
+  --scroll-thumb:rgba(119,170,255,0.45);
+  --toggle-icon:#e0e8f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--background);
+  color:var(--text-primary);
+  line-height:1.5;
+  transition:background .3s ease,color .3s ease;
+  -webkit-font-smoothing:antialiased;
+}
+.header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:12px 18px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:var(--header-shadow);
+}
+.header h1{font-size:18px;font-weight:800;margin:0;color:var(--text-primary)}
+.theme-toggle{
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--toggle-icon);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.theme-toggle:hover{
+  background:var(--btn-hover-bg);
+  border-color:var(--primary);
+  transform:translateY(-1px);
+}
+.theme-toggle:focus-visible{
+  outline:none;
+  box-shadow:var(--focus-ring,0 0 0 3px rgba(0,86,179,0.25));
+}
+.theme-toggle .icon{font-size:18px;line-height:1}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.container{
+  max-width:1200px;
+  margin:18px auto;
+  padding:16px;
+  background:var(--surface);
+  border-radius:10px;
+  border:1px solid var(--border);
+  min-height:480px;
+  box-shadow:var(--container-shadow);
+  transition:background .3s ease,border-color .3s ease;
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{
+  padding:8px 12px;
+  border-radius:8px;
+  background:var(--surface-alt);
+  border:1px solid transparent;
+  cursor:pointer;
+  user-select:none;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,color .18s ease;
+  color:var(--text-secondary);
+}
+.tab:hover{
+  border-color:var(--border-strong);
+  background:var(--region-hover-bg);
+  transform:translateY(-1px);
+}
+.tab.active{
+  border-color:var(--primary);
+  background:var(--tab-active-bg);
+  color:var(--text-primary);
+  box-shadow:var(--tab-active-shadow);
+}
+.tab small{color:var(--text-secondary)}
+.controls{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.search-box{
+  flex:1;
+  padding:9px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--surface-alt);
+  color:var(--text-primary);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.search-box:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:var(--focus-ring,0 0 0 3px rgba(0,86,179,0.25));
+}
+.btn{
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--surface-alt);
+  color:var(--text-primary);
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .16s ease;
+}
+.btn:hover{
+  background:var(--btn-hover-bg);
+  border-color:var(--primary);
+}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{
+  outline:none;
+  box-shadow:var(--focus-ring,0 0 0 3px rgba(0,86,179,0.25));
+}
+.boxes-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(240px,1fr));
+  grid-auto-rows:min-content;
+  gap:8px;
+  margin-bottom:12px;
+  overflow-x:auto;
+  padding-bottom:6px;
+}
+.region-box{
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-height:110px;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.region-box:hover{
+  border-color:var(--primary);
+  background:var(--region-hover-bg);
+  box-shadow:var(--box-hover-shadow);
+}
+.region-box.selected{
+  border-color:var(--primary);
+  background:var(--region-selected-bg);
+  box-shadow:var(--box-selected-shadow);
+}
+.region-box h3{
+  font-size:15px;
+  font-weight:700;
+  margin:0;
+  color:var(--text-primary);
+}
+.region-box ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+  overflow:auto;
+  max-height:220px;
+}
+.region-box li{
+  font-size:13px;
+  color:var(--text-secondary);
+  padding:4px 6px;
+  border-radius:6px;
+  margin:4px 0;
+  background:transparent;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.region-box li:hover,
+.region-box li:focus-visible{
+  background:var(--highlight-muted);
+  color:var(--primary);
+}
+.region-box li:focus{outline:none}
+.region-box li:focus-visible{box-shadow:var(--focus-ring,0 0 0 3px rgba(0,86,179,0.25))}
+.stats{
+  background:var(--surface-alt);
+  padding:8px 12px;
+  border-radius:8px;
+  margin-bottom:6px;
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  color:var(--text-secondary);
+  border:1px solid var(--border);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.card{
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 12px 36px 12px;
+  min-height:90px;
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover{
+  border-color:var(--primary);
+  transform:translateY(-2px);
+  box-shadow:var(--card-hover-shadow);
+}
+.card .name{
+  font-weight:700;
+  margin-bottom:6px;
+  font-size:13px;
+  color:var(--text-primary);
+}
+.card .meta{
+  font-size:12px;
+  color:var(--text-secondary);
+  line-height:1.4;
+}
+.copy-btn{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:11px;
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  color:var(--text-primary);
+  transition:background .18s ease,border-color .18s ease,transform .16s ease;
+}
+.copy-btn:hover{
+  background:var(--btn-hover-bg);
+  border-color:var(--primary);
+}
+.copy-btn.copied{
+  box-shadow:0 0 0 3px var(--copy-ring);
+}
+.card.copied-hl{animation:flash-copy 650ms ease-out}
+.status{
+  padding:14px;
+  text-align:center;
+  color:var(--text-secondary);
+}
+.notification{
+  position:fixed;
+  top:16px;
+  right:16px;
+  background:var(--success);
+  color:var(--notification-text);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:700;
+  transform:translateX(400px);
+  transition:transform .28s ease,opacity .28s ease;
+  z-index:1000;
+  box-shadow:var(--notification-shadow);
+  opacity:0;
+}
+.notification.show{
+  transform:translateX(0);
+  opacity:1;
+}
+.notification.error{
+  background:var(--danger);
+  color:var(--notification-text);
+}
+.preview{
+  margin-top:8px;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  display:none;
+  box-shadow:var(--preview-shadow);
+}
+.preview h3{
+  margin-bottom:6px;
+  color:var(--text-primary);
+}
+.preview pre{
+  white-space:pre-wrap;
+  font-family:"Courier New",monospace;
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:12px;
+  max-height:340px;
+  overflow:auto;
+  color:var(--text-primary);
+}
+@media (max-width:800px){
+  .grid{grid-template-columns:1fr}
+  .boxes-grid{grid-template-columns:repeat(2,minmax(180px,1fr))}
+}
+mark{
+  background:var(--highlight-muted);
+  color:var(--text-primary);
+  padding:0 2px;
+  border-radius:2px;
+}
+.back-top{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  padding:10px 12px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:var(--surface-alt);
+  color:var(--text-primary);
+  cursor:pointer;
+  font-size:12px;
+  display:none;
+  z-index:1000;
+  transition:background .18s ease,transform .18s ease;
+}
+.back-top:hover{
+  background:var(--btn-hover-bg);
+  transform:translateY(-1px);
+}
+.back-top:focus-visible{
+  outline:none;
+  box-shadow:var(--focus-ring,0 0 0 3px rgba(0,86,179,0.25));
+}
+*{
+  scrollbar-width:thin;
+  scrollbar-color:var(--scroll-thumb) var(--scroll-track);
+}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:var(--scroll-track)}
+*::-webkit-scrollbar-thumb{
+  background:var(--scroll-thumb);
+  border-radius:6px;
+}
+@keyframes flash-copy{
+  0%{box-shadow:0 0 0 0 rgba(80,130,255,0.45)}
+  100%{box-shadow:0 0 0 12px rgba(80,130,255,0)}
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>RadIMO - Medical Templates</h1>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <span class="icon" aria-hidden="true">🌙</span>
+      <span class="sr-only">Switch theme</span>
+    </button>
+  </div>
+
+  <div class="container">
+    <div class="tabs" id="tabs"></div>
+
+    <div class="controls">
+      <input id="searchBox" class="search-box" placeholder="Search (name / phrases / body)" />
+      <button id="clearBtn" class="btn">Clear</button>
+      <button id="reloadBtn" class="btn" title="Reload CSV + XML">Reload</button>
+    </div>
+
+    <div class="boxes-grid" id="groupBoxes" style="display:grid"></div>
+
+    <div class="stats" id="stats" style="display:none">
+      <span>Total: <strong id="totalCount">0</strong></span>
+      <span id="regionFilter"></span>
+      <span>Showing: <strong id="filteredCount">0</strong></span>
+    </div>
+
+    <div id="grid" class="grid" style="display:none"></div>
+    <div id="status" class="status">
+      <span style="display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top:2px solid var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin-right:8px"></span>
+      Loading templates...
+    </div>
+
+    <div id="preview" class="preview" aria-live="polite">
+      <h3 id="pTitle"></h3>
+      <div id="pMeta" class="meta"></div>
+      <pre id="pBody"></pre>
+      <div style="margin-top:8px">
+        <button id="copyPreview" class="btn">Copy body</button>
+        <button id="closePreview" class="btn">Close</button>
+      </div>
+    </div>
+
+    <div class="status" style="font-size:12px;color:var(--text-secondary)">
+      CSV: /static/templates_order.csv | XML: /static/exportedAutoTexts_20250810153418.xml
+    </div>
+  </div>
+
+  <button id="backTop" class="back-top" aria-label="Back to top">Back to top</button>
+
+  <div id="notification" class="notification" aria-live="polite"></div>
+
+<script>
+const CSV_PATH = "/static/templates_order.csv";
+const XML_PATH = "/static/exportedAutoTexts_20250810153418.xml";
+
+/* Theme handling */
+const root = document.documentElement;
+const themeToggleBtn = document.getElementById("themeToggle");
+const themeIcon = themeToggleBtn.querySelector(".icon");
+const storedTheme = localStorage.getItem("theme");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+setTheme(storedTheme || (prefersDark.matches ? "dark" : "light"), false);
+
+themeToggleBtn.addEventListener("click", ()=>{
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  setTheme(next);
+});
+
+function handlePrefersChange(e){
+  if(!localStorage.getItem("theme")){
+    setTheme(e.matches ? "dark" : "light", false);
+  }
+}
+if(prefersDark.addEventListener){
+  prefersDark.addEventListener("change", handlePrefersChange);
+}else if(prefersDark.addListener){
+  prefersDark.addListener(handlePrefersChange);
+}
+
+function setTheme(theme, store=true){
+  const normalized = theme === "dark" ? "dark" : "light";
+  root.setAttribute("data-theme", normalized);
+  root.style.colorScheme = normalized;
+  themeToggleBtn.setAttribute("aria-label", normalized === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  themeToggleBtn.setAttribute("aria-pressed", normalized === "dark");
+  themeIcon.textContent = normalized === "dark" ? "☀" : "🌙";
+  if(store){
+    localStorage.setItem("theme", normalized);
+  }
+}
+
+/* Application state */
+let activeMod = null;
+let modalitiesInOrder = [];
+let xmlAll = [];
+let xmlIndex = {};
+let phraseIndex = {};
+let usedKeys = new Set();
+let dataByMod = {};
+
+/* DOM references */
+const tabs = document.getElementById("tabs");
+const groupBoxes = document.getElementById("groupBoxes");
+const grid = document.getElementById("grid");
+const statusDiv = document.getElementById("status");
+const statsDiv = document.getElementById("stats");
+const searchBox = document.getElementById("searchBox");
+const clearBtn = document.getElementById("clearBtn");
+const reloadBtn = document.getElementById("reloadBtn");
+const notification = document.getElementById("notification");
+const totalCountEl = document.getElementById("totalCount");
+const filteredCountEl = document.getElementById("filteredCount");
+const regionFilterEl = document.getElementById("regionFilter");
+const pWrap = document.getElementById("preview");
+const pTitle = document.getElementById("pTitle");
+const pMeta = document.getElementById("pMeta");
+const pBody = document.getElementById("pBody");
+const copyPreviewBtn = document.getElementById("copyPreview");
+const closePreviewBtn = document.getElementById("closePreview");
+const backTopBtn = document.getElementById("backTop");
+
+/* init */
+window.addEventListener("DOMContentLoaded", init);
+function init(){
+  searchBox.addEventListener("input", debounce(render, 150));
+  clearBtn.addEventListener("click", ()=>{ searchBox.value=""; render(); });
+  reloadBtn.addEventListener("click", loadAll);
+
+  copyPreviewBtn.addEventListener("click", function(){
+    copyBody(pBody.textContent, copyPreviewBtn);
+  });
+  closePreviewBtn.addEventListener("click", ()=> pWrap.style.display="none");
+
+  backTopBtn.addEventListener("click", ()=> window.scrollTo({top:0,behavior:"smooth"}));
+  window.addEventListener("scroll", ()=> {
+    backTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+  });
+
+  loadAll();
+}
+
+/* load + build */
+async function loadAll(){
+  status("Lade CSV + XML...");
+  grid.style.display="none";
+  statsDiv.style.display="none";
+  try{
+    const [csvText, xmlText] = await Promise.all([
+      fetch(CSV_PATH, {cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error("CSV "+r.status); return r.text(); }),
+      fetch(XML_PATH, {cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error("XML "+r.status); return r.text(); })
+    ]);
+
+    xmlAll = parseXML(xmlText);
+    const built = buildIndices(xmlAll);
+    xmlIndex = built.xmlIndex;
+    phraseIndex = built.phraseIndex;
+
+    usedKeys = new Set();
+    dataByMod = {};
+    modalitiesInOrder = [];
+
+    const rows = parseCSV(csvText).map(r => ({
+      modality: (r.modality||"").trim(),
+      name: (r.name||"").trim(),
+      group: (r.group||"").trim() || "Ungruppiert"
+    })).filter(r => r.modality && r.name);
+
+    for(const r of rows){
+      if(!modalitiesInOrder.includes(r.modality)){
+        modalitiesInOrder.push(r.modality);
+        dataByMod[r.modality] = [];
+      }
+    }
+
+    for(const r of rows){
+      const match = matchXMLSmart(r.name, r.modality);
+      if(match){
+        usedKeys.add(match._ukey);
+        dataByMod[r.modality].push(toRec(match, r.group, dataByMod[r.modality].length));
+      }else{
+        dataByMod[r.modality].push({
+          name: r.name + " (Body missing)",
+          phrase: "",
+          phrases: [],
+          body: "",
+          group: r.group,
+          order: dataByMod[r.modality].length,
+          searchText: (r.name + " " + r.group).toLowerCase(),
+          missing: true
+        });
+      }
+    }
+
+    if(modalitiesInOrder.includes("Other")){
+      if(!dataByMod["Other"]) dataByMod["Other"] = [];
+      for(const it of xmlAll){
+        if(!usedKeys.has(it._ukey)){
+          dataByMod["Other"].push(toRec(it, "Unlisted", dataByMod["Other"].length));
+          usedKeys.add(it._ukey);
+        }
+      }
+    }
+
+    modalitiesInOrder = ["Search", ...modalitiesInOrder];
+    activeMod = "Search";
+
+    buildTabs();
+    status("");
+    render(true);
+   // toast("CSV + XML geladen", true);
+  }catch(err){
+    console.error(err);
+    status("Fehler beim Laden. Prüfe CSV/XML.");
+    toast("Laden fehlgeschlagen", false);
+  }
+}
+
+function toRec(match, group, order){
+  return {
+    name: match.name,
+    phrase: match.phrase || "",
+    phrases: Array.isArray(match.phrases) ? match.phrases.slice() : [],
+    body: match.body,
+    group: group || "Ungruppiert",
+    order: order,
+    searchText: (match.name + " " + (match.phrases||[]).join(" ") + " " + match.body).toLowerCase(),
+    missing: false
+  };
+}
+
+/* tabs */
+function buildTabs(){
+  tabs.innerHTML = "";
+  for(const mod of modalitiesInOrder){
+    const el = document.createElement("div");
+    el.className = "tab" + (mod===activeMod ? " active" : "");
+    el.setAttribute("data-mod", mod);
+
+    let count = 0;
+    if(mod === "Search"){ count = xmlAll.length; }
+    else{ count = (dataByMod[mod]||[]).length; }
+
+    el.innerHTML = `${escapeHtml(mod)} <small>(${count})</small>`;
+    el.addEventListener("click", ()=>{
+      document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+      el.classList.add("active");
+      activeMod = mod;
+      pWrap.style.display="none";
+      render(true);
+    });
+    tabs.appendChild(el);
+  }
+}
+
+/* render */
+let currentGroup = null;
+function render(reset=false){
+  const term = (searchBox.value||"").trim().toLowerCase();
+
+  if(activeMod === "Search"){
+    groupBoxes.style.display = "none";
+    const base = xmlAll.map(x => toRec(x, "", 0));
+    const filtered = term ? base.filter(it => it.searchText.indexOf(term)!==-1) : base;
+    renderCards(filtered, term);
+    setStats(xmlAll.length, filtered.length, "");
+    return;
+  }
+
+  groupBoxes.style.display = "grid";
+  const list = (activeMod && dataByMod[activeMod]) ? dataByMod[activeMod] : [];
+
+  buildGroupBoxes(list);
+
+  let base = list;
+  if(currentGroup){
+    base = base.filter(it => (it.group||"Ungruppiert") === currentGroup);
+  }
+  if(term){
+    base = base.filter(it => it.searchText.indexOf(term)!==-1);
+  }
+
+  renderCards(base, term);
+  setStats(xmlAll.length, base.length, currentGroup ? "Gruppe: "+currentGroup : "");
+}
+
+/* group boxes */
+function buildGroupBoxes(list){
+  const groupOrder = [];
+  const itemsByGroup = {};
+  for(const it of list){
+    const g = it.group || "Ungruppiert";
+    if(!itemsByGroup[g]){ itemsByGroup[g] = []; groupOrder.push(g); }
+    itemsByGroup[g].push(it);
+  }
+  if(currentGroup && !itemsByGroup[currentGroup]) currentGroup = null;
+
+  groupBoxes.innerHTML = "";
+  const frag = document.createDocumentFragment();
+
+  for(const g of groupOrder){
+    const box = document.createElement("div");
+    box.className = "region-box" + (currentGroup===g ? " selected" : "");
+    box.setAttribute("data-group", g);
+
+    const h = document.createElement("h3");
+    h.textContent = g;
+    box.appendChild(h);
+
+    const ul = document.createElement("ul");
+    const seen = new Set();
+    for(const it of itemsByGroup[g]){
+      const kNorm = normKey(it.name);
+      if(seen.has(kNorm)) continue;
+      seen.add(kNorm);
+
+      const li = document.createElement("li");
+      li.tabIndex = 0;
+      li.textContent = displayName(it.name);
+      li.setAttribute("data-name", it.name);
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+    frag.appendChild(box);
+  }
+  groupBoxes.appendChild(frag);
+
+  groupBoxes.onclick = (e)=>{
+    const li = e.target.closest("li[data-name]");
+    if(li){
+      const name = li.getAttribute("data-name");
+      onItemClick(name, li);
+      return;
+    }
+    const b = e.target.closest(".region-box");
+    if(b){
+      const g = b.getAttribute("data-group");
+      if(currentGroup === g){
+        b.classList.remove("selected");
+        currentGroup = null;
+      }else{
+        document.querySelectorAll(".region-box").forEach(x=>x.classList.remove("selected"));
+        b.classList.add("selected");
+        currentGroup = g;
+      }
+      render();
+    }
+  };
+  groupBoxes.onkeydown = (e)=>{
+    const li = e.target.closest("li[data-name]");
+    if(li && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); onItemClick(li.getAttribute("data-name"), li); }
+  };
+}
+
+/* interactions */
+function onItemClick(name, liEl){
+  const list = (activeMod && dataByMod[activeMod]) ? dataByMod[activeMod] : [];
+  const nk = normKey(name);
+  const found = list.find(it => normKey(it.name)===nk) || list.find(it => normKey(it.name).includes(nk) || nk.includes(normKey(it.name)));
+
+  if(found && found.body){ copyBody(found.body, liEl); }
+  else toast("Template not found in XML", false);
+
+  if(found){
+    pTitle.textContent = displayName(found.name);
+    pMeta.textContent = (found.phrases && found.phrases.length) ? found.phrases.join(" | ") : (found.phrase||"");
+    pBody.textContent = found.body || "";
+    pWrap.style.display = "block";
+  }
+
+  const single = list.filter(it => normKey(it.name)===nk);
+  renderCards(single.length ? single : found ? [found] : [], "");
+  setStats(xmlAll.length, single.length ? single.length : (found?1:0), "Template: "+displayName(name));
+}
+
+/* cards */
+function setStats(total, shown, tagText){
+  statsDiv.style.display="flex";
+  grid.style.display="grid";
+  totalCountEl.textContent = total||0;
+  filteredCountEl.textContent = shown||0;
+  regionFilterEl.innerHTML = tagText ? '<span style="color:var(--primary)">'+escapeHtml(tagText)+'</span>' : "";
+}
+function status(t){ statusDiv.textContent = t||""; }
+
+function renderCards(list, highlightTerm){
+  grid.innerHTML="";
+  if(!list || list.length===0){ status("No templates found"); return; } else status("");
+  for(const rec of list){ grid.appendChild(makeCard(rec, highlightTerm)); }
+}
+
+function makeCard(obj, highlightTerm){
+  const card = document.createElement("div");
+  card.className="card";
+  card.tabIndex=0;
+
+  const nameEl = document.createElement("div");
+  nameEl.className="name";
+  appendHighlighted(nameEl, displayName(obj.name), highlightTerm);
+
+  const metaEl = document.createElement("div");
+  metaEl.className="meta";
+  const metaText = obj.phrases && obj.phrases.length ? obj.phrases.join(" | ") : (obj.phrase||"");
+  appendHighlighted(metaEl, metaText, highlightTerm);
+
+  const btn = document.createElement("button");
+  btn.className="copy-btn";
+  btn.textContent="Copy";
+  btn.dataset.body = obj.body || "";
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    copyBody(this.dataset.body, this);
+  });
+
+  card.appendChild(nameEl);
+  card.appendChild(metaEl);
+  card.appendChild(btn);
+
+  card.addEventListener("click", ()=>{
+    pTitle.textContent = displayName(obj.name);
+    pMeta.textContent = metaText || "";
+    pBody.textContent = obj.body||"";
+    pWrap.style.display="block";
+  });
+
+  return card;
+}
+
+/* highlight helper */
+function appendHighlighted(parent, text, highlightTerm){
+  const str = String(text||"");
+  if(!highlightTerm){ parent.textContent = str; return; }
+  const lc = str.toLowerCase(); const term = highlightTerm.toLowerCase();
+  let pos=0, idx=lc.indexOf(term,pos);
+  if(idx===-1){ parent.textContent=str; return;}
+  while(idx!==-1){
+    if(idx>pos) parent.appendChild(document.createTextNode(str.substring(pos, idx)));
+    const m=document.createElement("mark"); m.textContent=str.substring(idx, idx+term.length);
+    parent.appendChild(m);
+    pos=idx+term.length; idx=lc.indexOf(term,pos);
+  }
+  if(pos<str.length) parent.appendChild(document.createTextNode(str.substring(pos)));
+}
+
+/* copy helpers */
+async function copyBody(text, anchorEl){
+  if(!text){ toast("Kein Body vorhanden", false); return; }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const ta=document.createElement("textarea");
+      ta.value=text; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.left="-9999px";
+      document.body.appendChild(ta); ta.select();
+      const ok=document.execCommand("copy");
+      document.body.removeChild(ta);
+      if(!ok) throw new Error("copy failed");
+    }
+    if(anchorEl){
+      anchorEl.classList.add("copied");
+      setTimeout(()=>anchorEl.classList.remove("copied"), 700);
+      const card = anchorEl.closest(".card");
+      if(card){
+        card.classList.add("copied-hl");
+        setTimeout(()=>card.classList.remove("copied-hl"), 700);
+      }
+    }
+    toast("In Zwischenablage kopiert", true);
+  }catch(e){
+    try{ window.prompt("Copy to clipboard: Ctrl+C, Enter", text); }catch(_){}
+    toast("Copy fehlgeschlagen", false);
+  }
+}
+function toast(msg, ok){
+  notification.textContent = msg;
+  notification.className = "notification show" + (ok? "" : " error");
+  setTimeout(()=>{ notification.className="notification"; }, 2600);
+}
+
+/* parsing / helpers */
+function parseXML(xmlString){
+  const doc = new DOMParser().parseFromString(xmlString, "application/xml");
+  if(doc.querySelector("parsererror")) throw new Error("Invalid XML");
+
+  let items = doc.getElementsByTagName("SpeechAutoText");
+  if(items.length===0){
+    const ns = doc.documentElement.namespaceURI;
+    items = doc.getElementsByTagNameNS(ns||"*","SpeechAutoText");
+  }
+
+  const out=[];
+  for(const it of items){
+    const name = tx(it,"Name");
+    const body = tx(it,"Body");
+
+    const phrases = [];
+    const spoken = first(it,"SpokenPhrases");
+    if(spoken){
+      const list = spoken.getElementsByTagName("SpokenPhrase").length ? 
+                   spoken.getElementsByTagName("SpokenPhrase") :
+                   spoken.getElementsByTagNameNS(spoken.namespaceURI||"*","SpokenPhrase");
+      for(const sp of list){
+        const p = tx(sp,"Phrase");
+        if(p) phrases.push(p.trim());
+      }
+    }
+    const primaryPhrase = phrases.length ? phrases[0] : "";
+
+    if(name){
+      const o = {
+        name: name.trim(),
+        phrase: primaryPhrase,
+        phrases: phrases,
+        body: (body||"").trim()
+      };
+      o.searchText = (o.name+" "+phrases.join(" ")+" "+o.body).toLowerCase();
+      o._ukey = normKey(o.name)+"#"+o.searchText.length;
+      out.push(o);
+    }
+  }
+  return out;
+}
+
+function parseCSV(text){
+  const lines=text.replace(/\r/g,"").split("\n");
+  if(!lines.length) return [];
+  const header = splitCSVLine(lines[0]).map(h=>h.trim().toLowerCase());
+  const out=[];
+  for(let i=1;i<lines.length;i++){
+    const line = lines[i];
+    if(!line || !line.trim()) continue;
+    const cols=splitCSVLine(line);
+    const row={}; for(let c=0;c<header.length;c++){ row[header[c]]=(cols[c]||"").trim(); }
+    if(row.modality && row.name) out.push(row);
+  }
+  return out;
+}
+function splitCSVLine(line){
+  const res=[]; let cur="", inQ=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==="\""){ if(inQ && line[i+1]==="\""){ cur+="\""; i++; } else inQ=!inQ; }
+    else if(ch==="," && !inQ){ res.push(cur); cur=""; }
+    else cur+=ch;
+  }
+  res.push(cur); return res;
+}
+function tx(parent, tag){
+  let el = parent.getElementsByTagName(tag)[0];
+  if(!el){ const ns=parent.namespaceURI; el = parent.getElementsByTagNameNS(ns||"*", tag)[0]; }
+  return el && el.textContent ? el.textContent : "";
+}
+function first(parent, tag){
+  let el = parent.getElementsByTagName(tag)[0];
+  if(!el){ const ns=parent.namespaceURI; el = parent.getElementsByTagNameNS(ns||"*", tag)[0]; }
+  return el||null;
+}
+function buildIndices(list){
+  const nameIdx = {};
+  const phrIdx = {};
+  for(const it of list){
+    const nk = normKey(it.name);
+    if(!nameIdx[nk]) nameIdx[nk]=[];
+    nameIdx[nk].push(it);
+    for(const p of (it.phrases||[])){
+      const pk = normKey(p);
+      if(!phrIdx[pk]) phrIdx[pk]=[];
+      phrIdx[pk].push(it);
+    }
+  }
+  return { xmlIndex: nameIdx, phraseIndex: phrIdx };
+}
+function normKey(s){
+  if(!s) return "";
+  let x = String(s).toLowerCase();
+  x = x.replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "").replace(/\{[^}]*\}/g, "");
+  x = x.replace(/\s+/g, " ").trim();
+  return x;
+}
+function displayName(s){
+  if(!s) return "";
+  let out = String(s).replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "").replace(/\{[^}]*\}/g, "");
+  out = out.replace(/\s+/g, " ").trim();
+  return out;
+}
+function matchXMLSmart(csvName, modality){
+  const key = normKey(csvName);
+  if(!key) return null;
+
+  if(xmlIndex[key] && xmlIndex[key].length===1){
+    const it = xmlIndex[key][0];
+    it._ukey = normKey(it.name)+"#"+it.searchText.length;
+    return it;
+  }
+
+  if(key.length <= 3){
+    const p1 = key;
+    const p2 = (key + " einfügen");
+    const exactP = phraseIndex[p1]||[];
+    const exactP2 = phraseIndex[p2]||[];
+    const pool = [...exactP, ...exactP2];
+    if(pool.length===1){
+      const it = pool[0]; it._ukey = normKey(it.name)+"#"+it.searchText.length; return it;
+    }
+    if(pool.length>1){
+      let best=null, bs=-1e9;
+      for(const it of pool){
+        const s = modalityBiasScore(modality, it.name);
+        if(s>bs){ bs=s; best=it; }
+      }
+      if(best){ best._ukey = normKey(best.name)+"#"+best.searchText.length; return best; }
+    }
+  }
+
+  const cands = [];
+  for(const k in xmlIndex){
+    if(k.includes(key) || key.includes(k)){
+      for(const it of xmlIndex[k]) cands.push(it);
+    }
+  }
+  for(const k in phraseIndex){
+    if(k.includes(key) || key.includes(k)){
+      for(const it of phraseIndex[k]) cands.push(it);
+    }
+  }
+  if(cands.length===1){
+    const it=cands[0]; it._ukey = normKey(it.name)+"#"+it.searchText.length; return it;
+  }
+  if(cands.length>1){
+    let best=null, bestScore=-1e9;
+    for(const it of cands){
+      const n = normKey(it.name);
+      const score = computeScore(key, n, modality, it, (it.phrases||[]));
+      if(score>bestScore){ bestScore=score; best=it; }
+    }
+    if(best){ best._ukey = normKey(best.name)+"#"+best.searchText.length; return best; }
+  }
+
+  let near=null, nearScore=1e9;
+  for(const k in xmlIndex){
+    const d = editDistance(key, k);
+    if(d<=2 && d<nearScore){ nearScore=d; near=xmlIndex[k][0]; }
+  }
+  if(near){ near._ukey = normKey(near.name)+"#"+near.searchText.length; return near; }
+
+  let nearP=null, nearPScore=1e9;
+  for(const k in phraseIndex){
+    const d = editDistance(key, k);
+    if(d<=2 && d<nearPScore){ nearPScore=d; nearP=phraseIndex[k][0]; }
+  }
+  if(nearP){ nearP._ukey = normKey(nearP.name)+"#"+nearP.searchText.length; return nearP; }
+
+  return null;
+}
+
+function modalityBiasScore(mod, name){
+  const m=(mod||"").toLowerCase();
+  const n=(name||"").toLowerCase();
+  let s=0;
+  const starts = (p)=> n.startsWith(p);
+  const startsAny = (arr)=> arr.some(starts);
+
+  if(m.startsWith("ct")){
+    if(starts("ct ")) s+=60;
+    if(startsAny(["mr ","mrt ","rö ","roent","roe "])) s-=20;
+  }else if(m.startsWith("mr") || m.startsWith("mrt")){
+    if(starts("mr ") || starts("mrt ")) s+=60;
+    if(startsAny(["ct ","rö ","roent","roe "])) s-=20;
+  }else if(m.startsWith("r") || m.startsWith("rö") || m.startsWith("roent") || m==="dl"){
+    if(starts("rö ") || starts("roe ") || starts("ro ")) s+=60;
+    if(startsAny(["ct ","mr ","mrt "])) s-=20;
+  }
+  return s;
+}
+
+function tokenOverlap(a,b){
+  const A=a.split(" ").filter(Boolean); const B=b.split(" ").filter(Boolean);
+  let c=0; for(const t of A){ if(B.includes(t)) c++; }
+  return c;
+}
+
+function computeScore(key, candidateNameKey, modality, it, phrases){
+  let s=0;
+  if(candidateNameKey===key) s+=100;
+  if(candidateNameKey.startsWith(key)) s+=30;
+  if(candidateNameKey.includes(key)) s+=10;
+  s += modalityBiasScore(modality, it.name);
+  s += tokenOverlap(key, candidateNameKey)*5;
+
+  const keys = new Set([key, key+" einfügen"]);
+  for(const p of (phrases||[])){
+    const pk = normKey(p);
+    if(pk===key) s+=90;
+    if(keys.has(pk)) s+=80;
+    if(pk.startsWith(key)) s+=25;
+    if(pk.includes(key)) s+=8;
+  }
+  s += Math.max(0, 10 - Math.max(0, candidateNameKey.length - key.length));
+  return s;
+}
+
+function editDistance(a,b){
+  const n=a.length, m=b.length;
+  if(n===0) return m; if(m===0) return n;
+  const dp=new Array(m+1);
+  for(let j=0;j<=m;j++) dp[j]=j;
+  for(let i=1;i<=n;i++){
+    let prev=dp[0]; dp[0]=i;
+    for(let j=1;j<=m;j++){
+      const temp=dp[j];
+      const cost = a[i-1]===b[j-1] ? 0 : 1;
+      dp[j]=Math.min(
+        dp[j]+1,
+        dp[j-1]+1,
+        prev+cost
+      );
+      prev=temp;
+    }
+  }
+  return dp[m];
+}
+
+function escapeHtml(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function debounce(fn, wait){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), wait); }; }
+
+/* keyboard shortcuts */
+document.addEventListener("keydown",(e)=>{
+  if(e.ctrlKey && e.key==="f"){ e.preventDefault(); searchBox.focus(); }
+  if(e.key==="Escape"){ pWrap.style.display="none"; searchBox.blur(); }
+});
+
+/* spinner keyframes */
+const style=document.createElement("style");
+style.textContent="@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}";
+document.head.appendChild(style);
+</script>
+</body>
+</html>
